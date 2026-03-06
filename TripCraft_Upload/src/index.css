@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply transition-colors duration-200;
+  }
+}
+
+/* Page Transitions */
+.page-fade-in {
+  animation: fadeIn 150ms ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Button & Interactive States */
+button:active {
+  transform: scale(0.97);
+  transition: transform 100ms ease;
+}
+
+.hover-lift {
+  @apply transition-all duration-300;
+}
+
+.hover-lift:hover {
+  @apply -translate-y-1 shadow-md;
+}
+
+/* Custom Scrollbar for High Density views */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Modal Constraints */
+[role="dialog"] {
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+[role="dialog"] > div {
+  overflow-y: auto;
+  flex: 1;
+}
